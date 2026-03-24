@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cam — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f0e0c;
+      --cream:   #f5f0e8;
+      --warm:    #e8dfc8;
+      --accent:  #c8500a;
+      --muted:   #7a7060;
+      --border:  #d6cdb8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.01em;
+    }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 4.5rem;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 4rem 6rem 3rem;
+      border-right: 1px solid var(--border);
+    }
+    .hero-tag {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 380px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      padding: .9rem 2.2rem;
+      background: var(--ink);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: .9rem;
+      letter-spacing: .04em;
+      border: 2px solid var(--ink);
+      transition: background .2s, color .2s;
+    }
+    .btn:hover { background: transparent; color: var(--ink); }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+    .hero-right {
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 4rem 3rem;
+      background: var(--warm);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 60px solid var(--border);
+      opacity: .5;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+      width: 100%;
+      position: relative; z-index: 1;
+    }
+    .stat-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.4rem;
+    }
+    .stat-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+      margin-top: .4rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      border-top: 1px solid var(--border);
+    }
+    .about-label {
+      padding: 4rem 2rem 4rem 3rem;
+      border-right: 1px solid var(--border);
+      display: flex; align-items: flex-start;
+    }
+    .about-label span {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      color: var(--muted);
+      letter-spacing: .08em;
+    }
+    .about-content {
+      padding: 5rem 4rem;
+    }
+    .about-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .about-content p {
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .skills-row {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+      margin-top: 2rem;
+    }
+    .skill-tag {
+      padding: .4rem 1rem;
+      border: 1px solid var(--border);
+      font-size: .8rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT / TYPEFORM ── */
+    #contact {
+      border-top: 1px solid var(--border);
+      padding: 5rem 3rem;
+      background: var(--warm);
+    }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .section-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--border);
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+    }
+    .typeform-wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    /* Typeform embed */
+    .typeform-wrapper iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+      display: block;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-left { padding: 4rem 1.5rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
+      .hero-right { padding: 3rem 1.5rem; }
+      .hero-right::before { display: none; }
+      #about { grid-template-columns: 1fr; }
+      .about-label { display: none; }
+      .about-content { padding: 3rem 1.5rem; }
+      #contact { padding: 3rem 1.5rem; }
+      footer { flex-direction: column; gap: .5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Cam</div>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left fade-in">
+      <p class="hero-tag">Étudiant — IESEG School of Management</p>
+      <h1 class="hero-title">Finance,<br><em>Strategy</em><br>& Data.</h1>
+      <p class="hero-sub">Passionné par l'analyse financière et la stratégie d'entreprise. Curieux, rigoureux, et toujours partant pour relever un nouveau défi.</p>
+      <div>
+        <a href="#contact" class="btn">Me contacter</a>
+        <a href="#about" class="btn btn-outline">En savoir plus</a>
+      </div>
+    </div>
+    <div class="hero-right fade-in">
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number">3+</div>
+          <div class="stat-label">Années d'études</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Matières principales</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">FR</div>
+          <div class="stat-label">Boulogne-sur-Mer</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">⛷</div>
+          <div class="stat-label">Passionné de ski</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-label">
+      <span>À propos de moi</span>
+    </div>
+    <div class="about-content fade-in">
+      <h2>Étudiant en management<br>à l'IESEG.</h2>
+      <p>Je suis actuellement en formation à l'IESEG School of Management, où j'approfondis mes compétences en finance, comptabilité de gestion, économie appliquée et statistiques.</p>
+      <p>Mon ambition : rejoindre le monde professionnel en apportant rigueur analytique et sens des affaires. Je suis actuellement à la recherche d'un stage en entreprise.</p>
+      <div class="skills-row">
+        <span class="skill-tag">Finance</span>
+        <span class="skill-tag">Comptabilité</span>
+        <span class="skill-tag">Statistiques</span>
+        <span class="skill-tag">Économie</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Analyse financière</span>
+        <span class="skill-tag">Français</span>
+        <span class="skill-tag">Anglais</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + TYPEFORM -->
+  <section id="contact">
+    <div class="section-header fade-in">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Travaillons ensemble.</h2>
+    </div>
+    <div class="typeform-wrapper fade-in">
+      <!-- 
+        ══════════════════════════════════════════════
+        REMPLACE L'URL CI-DESSOUS PAR TON LIEN TYPEFORM
+        Ex: https://form.typeform.com/to/XXXXXXXX
+        ══════════════════════════════════════════════
+      -->
+      <iframe
+        src="https://form.typeform.com/to/u6nXL7WG"
+        title="Formulaire de contact"
+        allow="camera; microphone; autoplay; encrypted-media;"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Cam — IESEG School of Management</span>
+    <span>Made with ♥ &amp; GitHub Pages</span>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
